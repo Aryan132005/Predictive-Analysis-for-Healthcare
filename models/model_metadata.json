@@ -1,5 +1,5 @@
 {
-  "dataset_name": "P_1_LengthOfStay.csv",
+  "dataset_name": "P_1_Length_Of_Stay.csv",
   "total_records": 61680,
   "train_records": 49344,
   "test_records": 12336,
@@ -19,8 +19,8 @@
     },
     "Random Forest": {
       "test_mae": 0.49139608692109416,
-      "test_mse": 0.4711722757330453,
-      "test_rmse": 0.6864198975357907,
+      "test_mse": 0.4711722757330452,
+      "test_rmse": 0.6864198975357906,
       "test_r2": 0.9141205386752016
     },
     "Ridge Regression": {

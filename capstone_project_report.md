@@ -44,7 +44,7 @@ I am also thankful to the faculty and administration of the **University of Engi
 
 ## ABSTRACT
 
-Inpatient **Length of Stay (LOS)** represents a foundational operational and clinical performance metric in modern healthcare systems. Unplanned variations in LOS lead to acute emergency department boarding, bed capacity bottlenecks, inflated healthcare expenditures, and diminished patient care quality. This capstone project develops an end-to-end machine learning regression framework to forecast inpatient stay duration at the time of patient admission across urban hospital networks. Utilizing a dataset of **61,680 patient admission records** (`P_1_LengthOfStay.csv`) comprising 28 clinical, lab biomarker, demographic, and pre-existing comorbidity attributes across 5 hospital facility networks (Facilities A–E), we implemented rigorous data cleaning, feature engineering, and data leakage safeguards by removing post-admission discharge timestamps. 
+Inpatient **Length of Stay (LOS)** represents a foundational operational and clinical performance metric in modern healthcare systems. Unplanned variations in LOS lead to acute emergency department boarding, bed capacity bottlenecks, inflated healthcare expenditures, and diminished patient care quality. This capstone project develops an end-to-end machine learning regression framework to forecast inpatient stay duration at the time of patient admission across urban hospital networks. Utilizing a dataset of **61,680 patient admission records** (`P_1_Length_Of_Stay.csv`) comprising 28 clinical, lab biomarker, demographic, and pre-existing comorbidity attributes across 5 hospital facility networks (Facilities A–E), we implemented rigorous data cleaning, feature engineering, and data leakage safeguards by removing post-admission discharge timestamps. 
 
 We benchmarked five distinct regression algorithms: Gradient Boosting Regressor, LightGBM Regressor, Random Forest Regressor, Decision Tree Regressor, and Ridge Regression using an 80/20 train-test split. The **Gradient Boosting Regressor** emerged as the top-performing model, achieving an outstanding Coefficient of Determination (**$R^2$ = 0.9679**), a Mean Absolute Error (**MAE = 0.3280 Days**, equivalent to ~7.87 hours), and a Root Mean Squared Error (**RMSE = 0.4196 Days**), closely followed by LightGBM ($R^2$ = 0.9675, MAE = 0.3199 Days). Feature importance analysis revealed that hematocrit levels, serum sodium, absolute neutrophil count, blood urea nitrogen (BUN), prior readmission frequency (`rcount`), and multi-comorbidity disease burden (renal dialysis, pneumonia, and malnutrition) serve as the primary drivers of extended stays. The finalized model was deployed into a real-time Streamlit web application, empowering hospital administrators and clinicians to optimize bed management and initiate early discharge interventions upon patient intake.
 
@@ -130,7 +130,7 @@ This project covers the end-to-end data science lifecycle applied to a comprehen
 
 ## 3. OBJECTIVES
 
-1. **To understand and prepare the selected dataset for analysis:** Perform automated quality auditing, data cleaning, and data dictionary mapping across all 61,680 clinical records in `P_1_LengthOfStay.csv`.
+1. **To understand and prepare the selected dataset for analysis:** Perform automated quality auditing, data cleaning, and data dictionary mapping across all 61,680 clinical records in `P_1_Length_Of_Stay.csv`.
 2. **To identify important patterns, relationships, and risk factors:** Conduct exploratory data analysis (EDA) and bivariate statistical profiling to isolate the primary physiological biomarkers and comorbidity conditions driving extended stays.
 3. **To engineer clinical risk features:** Formulate domain-specific features including cumulative comorbidity indices, weekend admission flags, and numerical readmission encodings without introducing data leakage.
 4. **To build and benchmark machine learning regression models:** Implement, tune, and evaluate 5 machine learning algorithms (Ridge Regression, Decision Trees, Random Forest, LightGBM, and Gradient Boosting).
@@ -141,7 +141,7 @@ This project covers the end-to-end data science lifecycle applied to a comprehen
 
 ## 4. RESEARCH QUESTIONS
 
-1. **RQ1:** What are the key baseline statistical distributions and quality characteristics of the 61,680 patient records in `P_1_LengthOfStay.csv`?
+1. **RQ1:** What are the key baseline statistical distributions and quality characteristics of the 61,680 patient records in `P_1_Length_Of_Stay.csv`?
 2. **RQ2:** Which clinical lab biomarkers (e.g., hematocrit, sodium, BUN, creatinine) and vital signs display the strongest correlation with inpatient Length of Stay?
 3. **RQ3:** How significantly do pre-existing chronic comorbidities (such as renal failure/dialysis, pneumonia, and malnutrition) and readmission history (`rcount`) extend stay duration?
 4. **RQ4:** Which machine learning regression algorithm delivers the highest predictive accuracy and lowest Mean Absolute Error on unseen patient test data?
@@ -152,7 +152,7 @@ This project covers the end-to-end data science lifecycle applied to a comprehen
 ## 5. DATASET DESCRIPTION AND DATA UNDERSTANDING
 
 ### 5.1 Data Source
-The primary dataset utilized in this study is `P_1_LengthOfStay.csv`, sourced from the official Microsoft Healthcare Analytics Benchmark dataset for inpatient length of stay prediction. The dataset captures anonymized hospital encounter records across five urban regional healthcare facilities.
+The primary dataset utilized in this study is `P_1_Length_Of_Stay.csv`, sourced from the official Microsoft Healthcare Analytics Benchmark dataset for inpatient length of stay prediction. The dataset captures anonymized hospital encounter records across five urban regional healthcare facilities.
 
 ### 5.2 Dataset Size and Structure
 The dataset comprises **61,680 rows** (individual inpatient encounters) and **28 columns** (attributes). The target variable is `lengthofstay`, representing the continuous/integer duration of hospital admission in days (ranging from 1 to 17 days).
@@ -160,7 +160,7 @@ The dataset comprises **61,680 rows** (individual inpatient encounters) and **28
 ```markdown
 [ INSERT TABLE 1 HERE ]
 ```
-**Table 1. Summary of the Dataset (`P_1_LengthOfStay.csv`)**
+**Table 1. Summary of the Dataset (`P_1_Length_Of_Stay.csv`)**
 | Metric / Attribute | Value / Description |
 | :--- | :--- |
 | **Total Encounter Records ($N$)** | 61,680 patient admissions |
@@ -175,7 +175,7 @@ The dataset comprises **61,680 rows** (individual inpatient encounters) and **28
 ```markdown
 [ INSERT TABLE 2 HERE ]
 ```
-**Table 2. Data Dictionary for `P_1_LengthOfStay.csv`**
+**Table 2. Data Dictionary for `P_1_Length_Of_Stay.csv`**
 | Column Name | Data Type | Description | Role |
 | :--- | :--- | :--- | :--- |
 | `eid` | Integer | Unique Patient Encounter Identifier | Identifier |
@@ -212,7 +212,7 @@ The dataset comprises **61,680 rows** (individual inpatient encounters) and **28
 ## 6. DATA CLEANING
 
 ### 6.1 Missing Values
-An initial automated audit of `P_1_LengthOfStay.csv` across all 61,680 records revealed **0 missing values (0.00%)** across all 28 columns. The dataset exhibited full data integrity for numerical lab biomarkers and categorical flags.
+An initial automated audit of `P_1_Length_Of_Stay.csv` across all 61,680 records revealed **0 missing values (0.00%)** across all 28 columns. The dataset exhibited full data integrity for numerical lab biomarkers and categorical flags.
 
 ### 6.2 Duplicate Records
 A unique encounter validation on `eid` verified 61,680 distinct records with zero duplicate encounter IDs. No row-wise removal was necessary.
@@ -229,7 +229,7 @@ Biomarker distributions (`glucose`, `bloodureanitro`, `creatinine`, `neutrophils
 [ INSERT TABLE 3 HERE ]
 ```
 **Table 3. Data Quality Audit Before and After Cleaning**
-| Quality Parameter | Raw State (`P_1_LengthOfStay.csv`) | Cleaned State (`hospital_los_clean.csv`) | Action Taken |
+| Quality Parameter | Raw State (`P_1_Length_Of_Stay.csv`) | Cleaned State (`hospital_los_clean.csv`) | Action Taken |
 | :--- | :--- | :--- | :--- |
 | **Total Rows** | 61,680 | 61,680 | Preserved all valid encounters |
 | `rcount` Type | String (`'0'`, `'1'`, ..., `'5+'`) | Numeric Integer (`0` to `5`) | Mapped `'5+'` $\rightarrow$ `5` |
@@ -345,7 +345,7 @@ plt.show()
 
 ## 9. STATISTICAL ANALYSIS
 
-Descriptive statistical profiling across the 61,680 clinical records in `P_1_LengthOfStay.csv` provides foundational baseline metrics for numerical vitals, lab biomarkers, and stay duration.
+Descriptive statistical profiling across the 61,680 clinical records in `P_1_Length_Of_Stay.csv` provides foundational baseline metrics for numerical vitals, lab biomarkers, and stay duration.
 
 ```markdown
 [ INSERT TABLE 4 HERE ]
@@ -484,7 +484,7 @@ From an operational perspective, an average prediction error of **±0.33 days (7
 
 1. **Static Intake Snapshot Limitation:** The model relies strictly on baseline admission data. It does not incorporate daily dynamic intra-stay lab updates or post-surgical complication events occurring after admission.
 2. **Facility Geography Generalization:** The dataset captures five urban facility networks (Facilities A–E). Performance across rural community hospitals or specialized pediatric facilities requires further external validation.
-3. **Absence of Detailed Social Determinants of Health (SDoH):** Variables such as primary housing stability, caregiver availability, and transport access—which frequently delay physical discharge—were unavailable in `P_1_LengthOfStay.csv`.
+3. **Absence of Detailed Social Determinants of Health (SDoH):** Variables such as primary housing stability, caregiver availability, and transport access—which frequently delay physical discharge—were unavailable in `P_1_Length_Of_Stay.csv`.
 
 ---
 
@@ -518,7 +518,7 @@ This capstone project successfully developed, evaluated, and deployed a high-pre
 
 ## 18. REFERENCES
 
-1. Microsoft Healthcare Analytics Benchmark. (2022). *Inpatient Length of Stay Dataset (`P_1_LengthOfStay.csv`)*.
+1. Microsoft Healthcare Analytics Benchmark. (2022). *Inpatient Length of Stay Dataset (`P_1_Length_Of_Stay.csv`)*.
 2. Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 785-794.
 3. Ke, G., et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. *Advances in Neural Information Processing Systems (NeurIPS)*, 3146-3154.
 4. Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825-2830.
@@ -537,7 +537,7 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
 # Load dataset
-df = pd.read_csv('data/P_1_LengthOfStay.csv')
+df = pd.read_csv('data/P_1_Length_Of_Stay.csv')
 
 # Feature Engineering
 df['rcount_num'] = df['rcount'].astype(str).str.replace('+', '').astype(int)

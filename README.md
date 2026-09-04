@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python)](https://www.python.org/)
 [![Machine Learning](https://img.shields.io/badge/ML-LightGBM%20%7C%20Gradient%20Boosting%20%7C%20Scikit--Learn-emerald)](https://scikit-learn.org/)
 [![Dashboard](https://img.shields.io/badge/Streamlit-Interactive%20App-red?logo=streamlit)](https://streamlit.io/)
-[![Dataset](https://img.shields.io/badge/Dataset-P__1__LengthOfStay.csv%20(61.6k)-purple)](#-dataset-overview)
+[![Dataset](https://img.shields.io/badge/Dataset-P__1__Length__Of__Stay.csv%20(61.6k)-purple)](#-dataset-overview)
 [![Status](https://img.shields.io/badge/Status-Completed-success)](#)
 
 A portfolio-grade Data Science and Full-Stack Machine Learning project designed to forecast inpatient **Length of Stay (LOS)** across regional hospital networks using clinical biomarkers, vitals, facility metrics, and pre-existing comorbidity flags.
@@ -17,11 +17,11 @@ Inpatient **Length of Stay (LOS)** is one of the most vital metrics in healthcar
 - **Improve Resource Allocation**: Plan nurse-to-patient staffing ratios and surgical room schedules efficiently.
 - **Reduce Operational Costs**: Minimize unnecessary patient stay extensions while ensuring high-quality clinical outcomes.
 
-This project delivers a complete, reproducible **End-to-End Machine Learning Solution** built on **61,680 patient stay records** (`P_1_LengthOfStay.csv`), trained regression model artifacts, and an interactive **Streamlit Web Application** featuring glassmorphism UI, Plotly charts, and real-time patient stay simulation.
+This project delivers a complete, reproducible **End-to-End Machine Learning Solution** built on **61,680 patient stay records** (`P_1_Length_Of_Stay.csv`), trained regression model artifacts, and an interactive **Streamlit Web Application** featuring glassmorphism UI, Plotly charts, and real-time patient stay simulation.
 
 ---
 
-## 📊 Dataset Overview (`P_1_LengthOfStay.csv`)
+## 📊 Dataset Overview (`P_1_Length_Of_Stay.csv`)
 
 The primary dataset contains **61,680 patient admission records** capturing 28 clinical, lab, comorbidity, and operational attributes across 5 regional hospital facilities (`A`, `B`, `C`, `D`, `E`).
 
@@ -50,7 +50,7 @@ The primary dataset contains **61,680 patient admission records** capturing 28 c
 
 ## ⚡ Machine Learning Benchmarks
 
-We evaluated 5 distinct machine learning algorithms on 49,344 training records and benchmarked on 12,336 holdout test records from `P_1_LengthOfStay.csv`. Data scaling and One-Hot encoding were fit **strictly on training data** to prevent data leakage.
+We evaluated 5 distinct machine learning algorithms on 49,344 training records and benchmarked on 12,336 holdout test records from `P_1_Length_Of_Stay.csv`. Data scaling and One-Hot encoding were fit **strictly on training data** to prevent data leakage.
 
 | Algorithm | Test R² Score | Test MAE (Days) | Test RMSE (Days) | Test MSE |
 | :--- | :---: | :---: | :---: | :---: |
@@ -74,7 +74,7 @@ We evaluated 5 distinct machine learning algorithms on 49,344 training records a
 ```
 Predictive Analytics for Healthcare/
 ├── data/
-│   ├── P_1_LengthOfStay.csv         # Full 61.6k patient dataset (28 columns)
+│   ├── P_1_Length_Of_Stay.csv       # Full 61.6k patient dataset (28 columns)
 │   ├── hospital_los_clean.csv       # Preprocessed dataset with engineered features
 │   ├── hospital_los_raw.csv         # Historical baseline dataset
 │   └── data_dictionary.csv          # Field definitions & data types

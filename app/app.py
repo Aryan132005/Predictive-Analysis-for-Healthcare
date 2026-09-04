@@ -29,7 +29,7 @@ COLOR_PALETTE = ['#38BDF8', '#818CF8', '#10B981', '#F59E0B', '#F43F5E', '#A855F7
 @st.cache_data
 def load_datasets():
     base_dir = os.path.dirname(os.path.dirname(__file__))
-    p1_path = os.path.join(base_dir, "data", "P_1_LengthOfStay.csv")
+    p1_path = os.path.join(base_dir, "data", "P_1_Length_Of_Stay.csv")
     clean_path = os.path.join(base_dir, "data", "hospital_los_clean.csv")
     dict_path = os.path.join(base_dir, "data", "data_dictionary.csv")
     
@@ -78,7 +78,7 @@ best_mae = metadata.get('metrics', {}).get(best_m_name, {}).get('test_mae', 0.32
 
 st.sidebar.caption(f"⚡ Machine Learning Engine: **{best_m_name}**")
 st.sidebar.caption(f"🎯 Model R² Score: **{best_r2:.4f}** | MAE: **{best_mae:.3f} Days**")
-st.sidebar.caption("📁 Dataset: **P_1_LengthOfStay.csv** (61,680 Records)")
+st.sidebar.caption("📁 Dataset: **P_1_Length_Of_Stay.csv** (61,680 Records)")
 
 # ---------------------------------------------------------
 # PAGE 1: OVERVIEW
@@ -91,7 +91,7 @@ if page == "🏠 Overview":
             Forecasting Inpatient Length of Stay (LOS) across Regional Hospital Networks using Advanced Machine Learning on 61,680 Clinical Patient Records.
         </div>
         <div class="hero-badge-container">
-            <span class="hero-badge">📊 Dataset: P_1_LengthOfStay.csv (61.6k Stays)</span>
+            <span class="hero-badge">📊 Dataset: P_1_Length_Of_Stay.csv (61.6k Stays)</span>
             <span class="hero-badge">⚡ Gradient Boosting & LightGBM Engine</span>
             <span class="hero-badge">🎯 Accuracy: R² = 0.9679 | MAE = ±0.33 Days</span>
             <span class="hero-badge">🏥 5 Facility Networks (A, B, C, D, E)</span>
@@ -138,7 +138,7 @@ if page == "🏠 Overview":
     with col_left:
         st.markdown("""
         #### 🎯 Key Objectives:
-        - **Full Dataset Integration (`P_1_LengthOfStay.csv`):** Analyzes 61,680 inpatient admissions across 28 clinical parameters and lab biomarkers.
+        - **Full Dataset Integration (`P_1_Length_Of_Stay.csv`):** Analyzes 61,680 inpatient admissions across 28 clinical parameters and lab biomarkers.
         - **Accurate Stay Duration Prediction:** Multi-model benchmarking comparing Gradient Boosting, LightGBM, Random Forest, Decision Tree, and Ridge Regression.
         - **Data Leakage Safeguards:** Excludes post-admission discharge timestamp (`discharged`) from training to ensure strict real-time intake inference.
         - **Operational Bed Capacity Management:** Identifies high-risk extended stay patients (> 7 days) at admission to prevent Emergency Department (ED) boarding.
@@ -157,17 +157,17 @@ if page == "🏠 Overview":
 # PAGE 2: DATA EXPLORER
 # ---------------------------------------------------------
 elif page == "🔍 Data Explorer":
-    st.markdown("## 🔍 Dataset Inspection & Data Dictionary (`P_1_LengthOfStay.csv`)")
+    st.markdown("## 🔍 Dataset Inspection & Data Dictionary (`P_1_Length_Of_Stay.csv`)")
     st.markdown("Inspect patient records, data types, missing value audits, and attribute definitions across the 61,680 clinical records dataset.")
     
-    tab1, tab2, tab3 = st.tabs(["📄 P_1_LengthOfStay Dataset", "📖 Data Dictionary", "📊 Summary Statistics"])
+    tab1, tab2, tab3 = st.tabs(["📄 P_1_Length_Of_Stay Dataset", "📖 Data Dictionary", "📊 Summary Statistics"])
     
     with tab1:
         if p1_df is not None:
             st.dataframe(p1_df.head(100), use_container_width=True)
             st.caption(f"Displaying first 100 rows out of {len(p1_df):,} records.")
         else:
-            st.warning("P_1_LengthOfStay.csv dataset not found.")
+            st.warning("P_1_Length_Of_Stay.csv dataset not found.")
             
     with tab2:
         if dict_df is not None:
@@ -184,7 +184,7 @@ elif page == "🔍 Data Explorer":
 # PAGE 3: EDA DASHBOARD
 # ---------------------------------------------------------
 elif page == "📊 EDA Dashboard":
-    st.markdown("## 📊 Exploratory Data Analysis (`P_1_LengthOfStay.csv`)")
+    st.markdown("## 📊 Exploratory Data Analysis (`P_1_Length_Of_Stay.csv`)")
     st.markdown("Interactive visual insights into patient stay distributions, lab biomarkers, hospital facilities, and comorbidity impacts.")
     
     if p1_df is not None:
@@ -228,7 +228,7 @@ elif page == "📊 EDA Dashboard":
 # ---------------------------------------------------------
 elif page == "⚡ Model Performance":
     st.markdown("## ⚡ Machine Learning Benchmarking & Diagnostics")
-    st.markdown("Evaluated 5 distinct Machine Learning algorithms trained on 49,344 training records and benchmarked on 12,336 holdout test records from `P_1_LengthOfStay.csv`.")
+    st.markdown("Evaluated 5 distinct Machine Learning algorithms trained on 49,344 training records and benchmarked on 12,336 holdout test records from `P_1_Length_Of_Stay.csv`.")
     
     metrics_data = metadata.get("metrics", {})
     if not metrics_data:
@@ -291,7 +291,7 @@ elif page == "🎯 Predict Length of Stay":
     st.markdown("Input patient clinical biomarkers, vitals, facility, and comorbidity flags to calculate real-time stay duration predictions.")
     
     with st.form("patient_intake_form_p1"):
-        st.markdown("### 📋 Clinical Intake Form (`P_1_LengthOfStay` Engine)")
+        st.markdown("### 📋 Clinical Intake Form (`P_1_Length_Of_Stay` Engine)")
         
         tab_a, tab_b, tab_c = st.tabs(["👤 Facility & Demographics", "🩺 Lab Biomarkers & Vitals", "📋 Comorbidity Flags"])
         
@@ -441,7 +441,7 @@ elif page == "🏥 Clinical Strategy":
     st.markdown("## 🏥 Healthcare Operational Impact & Clinical Strategy")
     
     st.markdown("""
-    ### 📈 How `P_1_LengthOfStay.csv` ML Forecasting Transforms Hospital Operations:
+    ### 📈 How `P_1_Length_Of_Stay.csv` ML Forecasting Transforms Hospital Operations:
     
     1. **🛏️ Capacity Optimization across Facility Networks (A, B, C, D, E):**
        - Identifies long-stay patients (> 7 days) at admission time using biomarkers (BUN, Creatinine, Hematocrit) and comorbidity count.
