@@ -1,19 +1,29 @@
-column_name,description,dtype,role,possible_values
-patient_id,Unique anonymized patient identifier,string,ID,PT-10000 to PT-15199
-age,Patient age in years,int64,feature,18 - 92
-gender,Biological gender,string,feature,"Male, Female, Other"
-bmi,Body Mass Index (kg/m²),float64,feature,16.0 - 48.0
-admission_type,Clinical urgency of hospital admission,string,feature,"Emergency, Elective, Urgent"
-department,Primary clinical ward/department,string,feature,"Cardiology, General Surgery, Internal Medicine, Neurology, Orthopedics, Oncology"
-severity_illness,Assessed clinical severity index,string,feature,"Mild, Moderate, Severe, Extreme"
-comorbidity_index,Charlson Comorbidity Index score,int64,feature,0 - 5
-num_lab_procedures,Total diagnostic laboratory procedures performed,int64,feature,5 - 105
-num_medications,Number of unique administered medications,int64,feature,1 - 38
-prior_admissions_1yr,Number of inpatient admissions in past 12 months,int64,feature,0 - 5
-emergency_dept_visits,ED visits in past 12 months prior to admission,int64,feature,0 - 4
-insurance_type,Primary healthcare coverage provider,string,feature,"Private, Medicare, Medicaid, Uninsured"
-icu_stay,Whether patient required ICU admission during stay,string,feature,"Yes, No"
-admission_day,Day of week of hospital admission,string,feature,Monday - Sunday
-blood_pressure_systolic,Resting systolic blood pressure (mmHg),int64,feature,88 - 195
-glucose_level,Fasting blood glucose level (mg/dL),float64,feature,65.0 - 310.0
-length_of_stay,Total inpatient length of stay in days,float64,target,1.0 - 32.0
+Column Name,Data Type,Description,Role
+eid,int64,Encounter Unique Patient Identifier,Identifier
+vdate,str,Hospital Admission Date,Identifier
+rcount,str,"Number of readmissions within past period (0, 1, 2, 3, 4, 5+)",Predictor Feature
+gender,str,"Biological Gender (F: Female, M: Male)",Predictor Feature
+dialysisrenalendstage,int64,"End Stage Renal Disease / Dialysis Flag (0: No, 1: Yes)",Predictor Feature
+asthma,int64,"Asthma Diagnosis Flag (0: No, 1: Yes)",Predictor Feature
+irondef,int64,"Iron Deficiency Anemia Flag (0: No, 1: Yes)",Predictor Feature
+pneum,int64,"Pneumonia Diagnosis Flag (0: No, 1: Yes)",Predictor Feature
+substancedependence,int64,"Substance Dependence Flag (0: No, 1: Yes)",Predictor Feature
+psychologicaldisordermajor,int64,"Major Psychological Disorder Flag (0: No, 1: Yes)",Predictor Feature
+depress,int64,"Depression Diagnosis Flag (0: No, 1: Yes)",Predictor Feature
+psychother,int64,"Psychotherapy / Psychiatric Care Flag (0: No, 1: Yes)",Predictor Feature
+fibrosisandother,int64,"Fibrosis and Other Pulmonary Disease Flag (0: No, 1: Yes)",Predictor Feature
+malnutrition,int64,"Malnutrition Diagnosis Flag (0: No, 1: Yes)",Predictor Feature
+hemo,int64,"Hemoglobinopathy / Hematologic Disorder Flag (0: No, 1: Yes)",Predictor Feature
+hematocrit,float64,Hematocrit Level (g/dL),Predictor Feature
+neutrophils,float64,Absolute Neutrophil Count (cells/mcL),Predictor Feature
+sodium,float64,Serum Sodium Level (mEq/L),Predictor Feature
+glucose,float64,Fasting Blood Glucose Level (mg/dL),Predictor Feature
+bloodureanitro,float64,Blood Urea Nitrogen (BUN) Level (mg/dL),Predictor Feature
+creatinine,float64,Serum Creatinine Level (mg/dL),Predictor Feature
+bmi,float64,Body Mass Index (kg/m²),Predictor Feature
+pulse,int64,Heart Rate / Pulse (bpm),Predictor Feature
+respiration,float64,Respiratory Rate (breaths/min),Predictor Feature
+secondarydiagnosisnonicd9,int64,Count of Secondary Non-ICD9 Diagnoses,Predictor Feature
+discharged,str,Hospital Discharge Date (Post-admission outcome),Identifier
+facid,str,"Hospital Facility Identifier (A, B, C, D, E, F)",Predictor Feature
+lengthofstay,int64,Target Variable: Total Inpatient Length of Stay (Days),Target
