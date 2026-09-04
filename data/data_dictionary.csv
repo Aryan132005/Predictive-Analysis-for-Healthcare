@@ -1,0 +1,19 @@
+column_name,description,dtype,role,possible_values
+patient_id,Unique anonymized patient identifier,string,ID,PT-10000 to PT-15199
+age,Patient age in years,int64,feature,18 - 92
+gender,Biological gender,string,feature,"Male, Female, Other"
+bmi,Body Mass Index (kg/m²),float64,feature,16.0 - 48.0
+admission_type,Clinical urgency of hospital admission,string,feature,"Emergency, Elective, Urgent"
+department,Primary clinical ward/department,string,feature,"Cardiology, General Surgery, Internal Medicine, Neurology, Orthopedics, Oncology"
+severity_illness,Assessed clinical severity index,string,feature,"Mild, Moderate, Severe, Extreme"
+comorbidity_index,Charlson Comorbidity Index score,int64,feature,0 - 5
+num_lab_procedures,Total diagnostic laboratory procedures performed,int64,feature,5 - 105
+num_medications,Number of unique administered medications,int64,feature,1 - 38
+prior_admissions_1yr,Number of inpatient admissions in past 12 months,int64,feature,0 - 5
+emergency_dept_visits,ED visits in past 12 months prior to admission,int64,feature,0 - 4
+insurance_type,Primary healthcare coverage provider,string,feature,"Private, Medicare, Medicaid, Uninsured"
+icu_stay,Whether patient required ICU admission during stay,string,feature,"Yes, No"
+admission_day,Day of week of hospital admission,string,feature,Monday - Sunday
+blood_pressure_systolic,Resting systolic blood pressure (mmHg),int64,feature,88 - 195
+glucose_level,Fasting blood glucose level (mg/dL),float64,feature,65.0 - 310.0
+length_of_stay,Total inpatient length of stay in days,float64,target,1.0 - 32.0

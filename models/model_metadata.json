@@ -1,0 +1,48 @@
+{
+    "best_model_name": "Linear Regression",
+    "metrics": {
+        "Linear Regression": {
+            "test_mae": 0.8889,
+            "test_rmse": 1.123,
+            "test_r2": 0.867
+        }
+    },
+    "feature_names": [
+        "age",
+        "bmi",
+        "comorbidity_index",
+        "num_lab_procedures",
+        "num_medications",
+        "prior_admissions_1yr",
+        "emergency_dept_visits",
+        "blood_pressure_systolic",
+        "glucose_level",
+        "is_weekend_admission",
+        "clinical_acuity_score",
+        "gender_Male",
+        "gender_Other",
+        "admission_type_Emergency",
+        "admission_type_Urgent",
+        "department_General Surgery",
+        "department_Internal Medicine",
+        "department_Neurology",
+        "department_Oncology",
+        "department_Orthopedics",
+        "severity_illness_Mild",
+        "severity_illness_Moderate",
+        "severity_illness_Severe",
+        "insurance_type_Medicare",
+        "insurance_type_Private",
+        "insurance_type_Uninsured",
+        "icu_stay_Yes",
+        "admission_day_Monday",
+        "admission_day_Saturday",
+        "admission_day_Sunday",
+        "admission_day_Thursday",
+        "admission_day_Tuesday",
+        "admission_day_Wednesday",
+        "age_group_Middle-Aged",
+        "age_group_Senior",
+        "age_group_Young"
+    ]
+}
