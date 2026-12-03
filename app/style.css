@@ -1,363 +1,357 @@
-/* Modern Healthcare UI Theme — Vibrant Glassmorphism & Micro-animations */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap');
+/* Clean Clinical SaaS Website Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-    --bg-primary: #090D16;
-    --bg-secondary: #111827;
-    --card-bg: rgba(17, 24, 39, 0.75);
-    --card-border: rgba(255, 255, 255, 0.08);
-    --accent-cyan: #38BDF8;
-    --accent-blue: #0EA5E9;
-    --accent-indigo: #6366F1;
-    --accent-purple: #A855F7;
-    --accent-emerald: #10B981;
-    --accent-amber: #F59E0B;
-    --accent-rose: #F43F5E;
-    --text-main: #F8FAFC;
-    --text-muted: #94A3B8;
+    --bg-page: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --navy: #0F2942;
+    --teal: #0D9488;
+    --teal-dark: #0F766E;
+    --blue: #0284C7;
+    --text-dark: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
 }
 
-body, .stApp {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--bg-primary);
-    color: var(--text-main);
+/* Global typography & light surface */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page) !important;
+    color: var(--text-dark) !important;
 }
 
-/* Sidebar Custom Styling */
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: var(--navy) !important;
+    letter-spacing: -0.02em;
+}
+
+/* Hide default sidebar & tighten top whitespace so navbar looks like a real website */
 section[data-testid="stSidebar"] {
-    background-color: #0D1322 !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: none !important;
+}
+button[data-testid="collapsedControl"] {
+    display: none !important;
+}
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2rem !important;
+}
+.block-container {
+    padding-top: 1.2rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1220px !important;
 }
 
-/* Header & Banner Styles */
-.hero-container {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.15) 50%, rgba(168, 85, 247, 0.12) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    backdrop-filter: blur(20px);
-    border-radius: 20px;
-    padding: 32px 40px;
-    margin-bottom: 25px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    animation: fadeInDown 0.8s ease-out;
-}
-
-.hero-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 2.3rem;
-    font-weight: 800;
-    background: linear-gradient(90deg, #38BDF8 0%, #818CF8 50%, #C084FC 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-}
-
-.hero-subtitle {
-    font-size: 1.05rem;
-    color: #CBD5E1;
-    max-width: 900px;
-    line-height: 1.65;
-}
-
-.hero-badge-container {
+/* Website Brand Header Bar */
+.site-topbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 22px;
+    margin-bottom: 12px;
     display: flex;
-    gap: 10px;
-    margin-top: 16px;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
-
-.hero-badge {
-    background: rgba(56, 189, 248, 0.15);
-    color: #38BDF8;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.82rem;
+.brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0F3D5E 0%, #0D9488 100%);
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+.brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+}
+.brand-tag {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.status-pill {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 600;
 }
 
-/* Metric Cards */
-.metric-card {
-    background: linear-gradient(145deg, rgba(17, 24, 39, 0.8) 0%, rgba(30, 41, 59, 0.5) 100%);
-    border: 1px solid var(--card-border);
-    backdrop-filter: blur(14px);
+/* Top Navigation Buttons */
+div.stButton > button[kind="secondary"] {
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+div.stButton > button[kind="secondary"]:hover {
+    border-color: #0D9488 !important;
+    color: #0D9488 !important;
+    background: #F0FDFA !important;
+}
+div.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #0F3D5E 0%, #0D9488 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    padding: 0.5rem 0.9rem !important;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25) !important;
+}
+div.stButton > button[kind="primary"]:hover {
+    opacity: 0.95 !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Form Submit Button */
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #0F3D5E 0%, #0D9488 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.7rem 1.5rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25) !important;
+}
+
+/* Hero Section */
+.hero-banner {
+    background: linear-gradient(120deg, #0F2942 0%, #0F4C75 55%, #0D9488 100%);
     border-radius: 18px;
-    padding: 22px 24px;
-    text-align: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    padding: 36px 40px;
+    margin: 10px 0 22px 0;
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(15, 41, 66, 0.14);
 }
-
-.metric-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 30px rgba(56, 189, 248, 0.25);
-    border-color: rgba(56, 189, 248, 0.4);
+.hero-eyebrow {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    color: #CCFBF1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
 }
-
-.metric-val {
-    font-family: 'Outfit', sans-serif;
-    font-size: 2.3rem;
+.hero-h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.15rem;
     font-weight: 800;
-    background: linear-gradient(90deg, #38BDF8 0%, #818CF8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #FFFFFF !important;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+}
+.hero-p {
+    font-size: 1.02rem;
+    color: #E2E8F0;
+    max-width: 680px;
+    line-height: 1.55;
+    margin: 0;
 }
 
-.metric-lbl {
-    font-size: 0.85rem;
+/* Stat / Metric Cards */
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border-color: #CBD5E1;
+}
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.kpi-label {
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    margin-top: 6px;
+    letter-spacing: 0.4px;
 }
-
-/* Form Container Card */
-.form-card {
-    background: rgba(17, 24, 39, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.form-card-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #38BDF8;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Prediction Result Highlight Box */
-.prediction-box-green {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(56, 189, 248, 0.15) 100%);
-    border: 2px solid #10B981;
-    border-radius: 20px;
-    padding: 28px;
-    text-align: center;
-    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
-    animation: pulseGlowGreen 2.5s infinite alternate;
-}
-
-.prediction-box-amber {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.15) 100%);
-    border: 2px solid #F59E0B;
-    border-radius: 20px;
-    padding: 28px;
-    text-align: center;
-    box-shadow: 0 0 35px rgba(245, 158, 11, 0.25);
-    animation: pulseGlowAmber 2.5s infinite alternate;
-}
-
-.prediction-box-red {
-    background: linear-gradient(135deg, rgba(244, 63, 94, 0.18) 0%, rgba(225, 29, 72, 0.15) 100%);
-    border: 2px solid #F43F5E;
-    border-radius: 20px;
-    padding: 28px;
-    text-align: center;
-    box-shadow: 0 0 35px rgba(244, 63, 94, 0.3);
-    animation: pulseGlowRed 2.5s infinite alternate;
-}
-
-.prediction-number {
-    font-family: 'Outfit', sans-serif;
-    font-size: 3.4rem;
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.prediction-subtext {
-    font-size: 1.1rem;
-    color: #E2E8F0;
-    margin-top: 8px;
-    font-weight: 500;
-}
-
-/* Badges */
-.risk-badge-low {
-    background-color: rgba(16, 185, 129, 0.25);
-    color: #34D399;
-    border: 1px solid #10B981;
-    padding: 6px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    display: inline-block;
-    margin-top: 12px;
-    letter-spacing: 0.5px;
-}
-
-.risk-badge-med {
-    background-color: rgba(245, 158, 11, 0.25);
-    color: #FBBF24;
-    border: 1px solid #F59E0B;
-    padding: 6px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    display: inline-block;
-    margin-top: 12px;
-    letter-spacing: 0.5px;
-}
-
-.risk-badge-high {
-    background-color: rgba(244, 63, 94, 0.25);
-    color: #FB7185;
-    border: 1px solid #F43F5E;
-    padding: 6px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    display: inline-block;
-    margin-top: 12px;
-    letter-spacing: 0.5px;
-}
-
-/* Factor Driver Cards */
-.factor-card {
-    background: rgba(15, 23, 42, 0.7);
-    border-left: 4px solid var(--accent-cyan);
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    color: #E2E8F0;
-}
-
-/* Animations */
-@keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseGlowGreen {
-    from { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
-    to { box-shadow: 0 0 35px rgba(16, 185, 129, 0.45); }
-}
-
-@keyframes pulseGlowAmber {
-    from { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
-    to { box-shadow: 0 0 35px rgba(245, 158, 11, 0.45); }
-}
-
-@keyframes pulseGlowRed {
-    from { box-shadow: 0 0 15px rgba(244, 63, 94, 0.2); }
-    to { box-shadow: 0 0 35px rgba(244, 63, 94, 0.5); }
-}
-
-/* Streamlit Button Overrides */
-div.stButton > button {
-    background: linear-gradient(90deg, #0EA5E9 0%, #6366F1 50%, #8B5CF6 100%);
-    color: white;
-    font-weight: 700;
-    font-size: 1rem;
-    border: none;
-    padding: 14px 32px;
-    border-radius: 14px;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
-    width: 100%;
-}
-
-div.stButton > button:hover {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
-}
-
-/* Sidebar Navigation Enhancements */
-.sidebar-brand-card {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.18) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 16px;
-    padding: 18px 16px;
-    margin-bottom: 24px;
-    text-align: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.sidebar-brand-icon {
-    font-size: 2.4rem;
-    line-height: 1;
-    margin-bottom: 8px;
-}
-
-.sidebar-brand-title {
-    font-family: 'Outfit', sans-serif;
+.kpi-icon {
     font-size: 1.15rem;
+    background: #F0FDFA;
+    color: #0D9488;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+.kpi-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.95rem;
     font-weight: 800;
-    background: linear-gradient(90deg, #38BDF8 0%, #818CF8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -0.3px;
+    color: var(--navy);
+    line-height: 1.15;
 }
-
-.sidebar-brand-sub {
-    font-size: 0.76rem;
-    color: #94A3B8;
+.kpi-sub {
+    font-size: 0.8rem;
+    color: #0D9488;
+    font-weight: 600;
     margin-top: 4px;
-    font-weight: 500;
 }
 
-/* Radio Group Options Modern Styling */
-section[data-testid="stSidebar"] div[role="radiogroup"] {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 6px;
+/* Feature Cards (Simple, readable website cards) */
+.feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 155px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.feature-icon {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+.feature-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+.feature-desc {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    line-height: 1.5;
 }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] label {
-    background: rgba(30, 41, 59, 0.5) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 12px !important;
-    padding: 10px 16px !important;
-    margin: 0 !important;
-    width: 100% !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    cursor: pointer !important;
-    align-items: center !important;
+/* Section Heading */
+.sec-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 22px 0 4px 0;
+}
+.sec-sub {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
 }
 
-/* Hide default radio circle bullet */
-section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
-    display: none !important;
+/* Prediction Output Cards (Clean Light Mode) */
+.pred-box-low {
+    background: #ECFDF5;
+    border: 2px solid #10B981;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+}
+.pred-box-med {
+    background: #FFFBEB;
+    border: 2px solid #F59E0B;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+}
+.pred-box-high {
+    background: #FFF1F2;
+    border: 2px solid #F43F5E;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+}
+.pred-kicker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+.pred-days {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 6px 0;
+}
+.pred-hours {
+    font-size: 0.98rem;
+    color: var(--text-body);
+    margin-bottom: 14px;
+}
+.badge-low {
+    display: inline-block;
+    background: #D1FAE5;
+    color: #065F46;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+.badge-med {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+.badge-high {
+    display: inline-block;
+    background: #FFE4E6;
+    color: #9F1239;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
 }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] label [data-testid="stMarkdownContainer"] p {
-    color: #CBD5E1 !important;
-    font-size: 0.94rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.2px !important;
-    margin: 0 !important;
+.info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    color: var(--text-body);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
 }
 
-/* Radio Option Hover State */
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-    background: rgba(56, 189, 248, 0.15) !important;
-    border-color: rgba(56, 189, 248, 0.4) !important;
-    transform: translateX(4px) !important;
-}
-
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover [data-testid="stMarkdownContainer"] p {
-    color: #38BDF8 !important;
-}
-
-/* Radio Option Active/Checked State */
-section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked),
-section[data-testid="stSidebar"] div[role="radiogroup"] label[aria-checked="true"] {
-    background: linear-gradient(90deg, rgba(14, 165, 233, 0.28) 0%, rgba(99, 102, 241, 0.28) 100%) !important;
-    border: 1px solid #38BDF8 !important;
-    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3) !important;
-    transform: translateX(6px) !important;
-}
-
-section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) [data-testid="stMarkdownContainer"] p,
-section[data-testid="stSidebar"] div[role="radiogroup"] label[aria-checked="true"] [data-testid="stMarkdownContainer"] p {
-    color: #38BDF8 !important;
-    font-weight: 800 !important;
+/* Website Footer */
+.site-footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
 }
